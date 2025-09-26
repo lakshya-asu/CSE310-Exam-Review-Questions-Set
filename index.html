@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSE310 Problem Set - Algorithm Analysis Practice</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Progress Bar -->
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <!-- Slide Counter -->
+        <div class="slide-counter">
+            <span id="current-slide">1</span> / <span id="total-slides">13</span>
+        </div>
+
+        <!-- Navigation Controls -->
+        <div class="nav-controls">
+            <button class="nav-btn" id="prev-btn" disabled>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+                </svg>
+            </button>
+            <button class="nav-btn" id="next-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Slides Container -->
+        <div class="slides-container" id="slides-container">
+            
+            <!-- Slide 1: Title -->
+            <div class="slide active" data-slide="1">
+                <div class="slide-content">
+                    <div class="title-slide">
+                        <h1 class="main-title">CSE310 Problem Set</h1>
+                        <h2 class="subtitle">Algorithm Analysis Practice</h2>
+                        <div class="title-accent"></div>
+                        <p class="course-info">Interactive Problem Sets • Fall 2025</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2: Overview -->
+            <div class="slide" data-slide="2">
+                <div class="slide-content">
+                    <h1>Problem Set Overview</h1>
+                    <div class="overview-grid">
+                        <div class="topic-card">
+                            <h3>Problem 1</h3>
+                            <p>Divide-and-Conquer Analysis</p>
+                            <span class="difficulty medium">Medium</span>
+                        </div>
+                        <div class="topic-card">
+                            <h3>Problem 2</h3>
+                            <p>Asymptotic Bounds Analysis</p>
+                            <span class="difficulty medium">Medium</span>
+                        </div>
+                        <div class="topic-card">
+                            <h3>Problem 3</h3>
+                            <p>Master Theorem Applications</p>
+                            <span class="difficulty hard">Hard</span>
+                        </div>
+                        <div class="topic-card">
+                            <h3>Problem 4</h3>
+                            <p>Decision Tree Analysis</p>
+                            <span class="difficulty hard">Hard</span>
+                        </div>
+                        <div class="topic-card">
+                            <h3>Problem 5</h3>
+                            <p>Complex Loop Analysis</p>
+                            <span class="difficulty hard">Hard</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3: Problem 1 -->
+            <div class="slide" data-slide="3">
+                <div class="slide-content">
+                    <h1>Problem 1: Divide-and-Conquer Analysis</h1>
+                    <div class="problem-card">
+                        <div class="code-block">
+                            <pre><code>function findMax(arr, left, right) {
+    if (left == right) {
+        return arr[left];
+    }
+    
+    let mid = Math.floor((left + right) / 2);
+    let leftMax = findMax(arr, left, mid);
+    let rightMax = findMax(arr, mid + 1, right);
+    
+    return Math.max(leftMax, rightMax);
+}</code></pre>
+                        </div>
+                        <div class="problem-parts">
+                            <div class="part">
+                                <strong>a)</strong> What problem does this algorithm solve?
+                            </div>
+                            <div class="part">
+                                <strong>b)</strong> Write the recurrence relation T(n)
+                            </div>
+                            <div class="part">
+                                <strong>c)</strong> Solve using Master Theorem
+                            </div>
+                            <div class="part">
+                                <strong>d)</strong> What is the space complexity?
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 4: Problem 1 Solution -->
+            <div class="slide" data-slide="4">
+                <div class="slide-content">
+                    <h1>Problem 1: Solution</h1>
+                    <div class="solution-container">
+                        <div class="solution-part">
+                            <strong>a)</strong> <span class="solution-text">Finds the maximum element in an array using divide-and-conquer</span>
+                        </div>
+                        <div class="solution-part">
+                            <strong>b)</strong> <span class="solution-text">T(n) = 2T(n/2) + O(1), base case: T(1) = O(1)</span>
+                        </div>
+                        <div class="solution-part">
+                            <strong>c)</strong> <span class="solution-text">a=2, b=2, f(n)=O(1). Since log₂(2)=1 > 0, Case 1: T(n) = Θ(n)</span>
+                        </div>
+                        <div class="solution-part">
+                            <strong>d)</strong> <span class="solution-text">O(log n) due to recursion stack depth</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 5: Problem 2 -->
+            <div class="slide" data-slide="5">
+                <div class="slide-content">
+                    <h1>Problem 2: Asymptotic Bounds Analysis</h1>
+                    <div class="problem-card">
+                        <p class="instruction">Determine the tightest asymptotic bound (Θ) for each function:</p>
+                        <div class="function-list">
+                            <div class="function-item">
+                                <strong>f₁(n) =</strong> 3n³ + 5n² - 100n + 7
+                            </div>
+                            <div class="function-item">
+                                <strong>f₂(n) =</strong> n²log₂(n) + n√n + 2000
+                            </div>
+                            <div class="function-item">
+                                <strong>f₃(n) =</strong> 2^(log₂ n) + (log₂ n)³
+                            </div>
+                            <div class="function-item">
+                                <strong>f₄(n) =</strong> ∑(i=1 to n) i²
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 6: Problem 2 Solution -->
+            <div class="slide" data-slide="6">
+                <div class="slide-content">
+                    <h1>Problem 2: Solution</h1>
+                    <div class="solution-container">
+                        <div class="solution-part">
+                            <strong>f₁(n):</strong> <span class="solution-text">Θ(n³) - cubic term dominates</span>
+                        </div>
+                        <div class="solution-part">
+                            <strong>f₂(n):</strong> <span class="solution-text">Θ(n²log n) - n²log n grows faster than n^1.5</span>
+                        </div>
+                        <div class="solution-part">
+                            <strong>f₃(n):</strong> <span class="solution-text">Θ(n) - since 2^(log₂ n) = n dominates (log₂ n)³</span>
+                        </div>
+                        <div class="solution-part">
+                            <strong>f₄(n):</strong> <span class="solution-text">Θ(n³) - sum of squares formula: n(n+1)(2n+1)/6</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 7: Problem 3 -->
+            <div class="slide" data-slide="7">
+                <div class="slide-content">
+                    <h1>Problem 3: Master Theorem Applications</h1>
+                    <div class="problem-card">
+                        <p class="instruction">Solve each recurrence using Master Theorem, identify the case:</p>
+                        <div class="function-list">
+                            <div class="function-item">
+                                <strong>T₁(n) =</strong> 4T(n/2) + n
+                            </div>
+                            <div class="function-item">
+                                <strong>T₂(n) =</strong> 2T(n/2) + n log n
+                            </div>
+                            <div class="function-item">
+                                <strong>T₃(n) =</strong> T(n/2) + 1
+                            </div>
+                            <div class="function-item">
+                                <strong>T₄(n) =</strong> 3T(n/4) + n²
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 8: Problem 3 Solution -->
+            <div class="slide" data-slide="8">
+                <div class="slide-content">
+                    <h1>Problem 3: Solution</h1>
+                    <div class="solution-container">
+                        <div class="solution-part">
+                            <strong>T₁(n):</strong> <span class="solution-text">a=4, b=2, f(n)=n. log₂(4)=2 > 1, Case 1: T(n) = Θ(n²)</span>
+                        </div>
+                        <div class="solution-part">
+                            <strong>T₂(n):</strong> <span class="solution-text">a=2, b=2, f(n)=n log n. Case 2 extension: T(n) = Θ(n (log n)²)</span>
+                        </div>
+                        <div class="solution-part">
+                            <strong>T₃(n):</strong> <span class="solution-text">a=1, b=2, f(n)=1. log₂(1)=0 < 1, Case 3: T(n) = Θ(log n)</span>
+                        </div>
+                        <div class="solution-part">
+                            <strong>T₄(n):</strong> <span class="solution-text">a=3, b=4, f(n)=n². log₄(3)<2, Case 3: T(n) = Θ(n²)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 9: Problem 4 -->
+            <div class="slide" data-slide="9">
+                <div class="slide-content">
+                    <h1>Problem 4: Decision Tree Analysis</h1>
+                    <div class="problem-card">
+                        <p class="scenario">Consider comparison-based sorting algorithms:</p>
+                        <div class="problem-parts">
+                            <div class="part">
+                                <strong>a)</strong> How many leaves must a decision tree have for sorting 5 elements?
+                            </div>
+                            <div class="part">
+                                <strong>b)</strong> What is the minimum height of such a tree?
+                            </div>
+                            <div class="part">
+                                <strong>c)</strong> If an algorithm uses exactly 7 comparisons worst-case for 5 elements, is it optimal?
+                            </div>
+                            <div class="part">
+                                <strong>d)</strong> Prove the lower bound for comparison-based sorting
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 10: Problem 4 Solution -->
+            <div class="slide" data-slide="10">
+                <div class="slide-content">
+                    <h1>Problem 4: Solution</h1>
+                    <div class="solution-container">
+                        <div class="solution-part">
+                            <strong>a)</strong> <span class="solution-text">5! = 120 leaves (one for each permutation)</span>
+                        </div>
+                        <div class="solution-part">
+                            <strong>b)</strong> <span class="solution-text">⌈log₂(120)⌉ = ⌈6.91⌉ = 7 comparisons minimum</span>
+                        </div>
+                        <div class="solution-part">
+                            <strong>c)</strong> <span class="solution-text">Yes, it achieves the theoretical lower bound</span>
+                        </div>
+                        <div class="solution-part">
+                            <strong>d)</strong> <span class="solution-text">Any comparison tree with n! leaves has height ≥ ⌈log₂(n!)⌉ = Ω(n log n)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 11: Problem 5 -->
+            <div class="slide" data-slide="11">
+                <div class="slide-content">
+                    <h1>Problem 5: Complex Loop Analysis</h1>
+                    <div class="problem-card">
+                        <div class="code-block">
+                            <pre><code>for (int i = 1; i <= n; i++) {
+    for (int j = i; j <= n; j++) {
+        for (int k = 1; k <= j; k++) {
+            // O(1) operation
+        }
+    }
+}</code></pre>
+                        </div>
+                        <div class="problem-parts">
+                            <div class="part">
+                                <strong>a)</strong> Write the summation representing total operations
+                            </div>
+                            <div class="part">
+                                <strong>b)</strong> Simplify the innermost sum first
+                            </div>
+                            <div class="part">
+                                <strong>c)</strong> Evaluate the double summation
+                            </div>
+                            <div class="part">
+                                <strong>d)</strong> Express the final time complexity
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 12: Problem 5 Solution -->
+            <div class="slide" data-slide="12">
+                <div class="slide-content">
+                    <h1>Problem 5: Solution</h1>
+                    <div class="solution-container">
+                        <div class="solution-part">
+                            <strong>a)</strong> <span class="solution-text">∑(i=1 to n) ∑(j=i to n) ∑(k=1 to j) 1</span>
+                        </div>
+                        <div class="solution-part">
+                            <strong>b)</strong> <span class="solution-text">∑(i=1 to n) ∑(j=i to n) j</span>
+                        </div>
+                        <div class="solution-part">
+                            <strong>c)</strong> <span class="solution-text">∑(i=1 to n) [∑(j=1 to n) j - ∑(j=1 to i-1) j] = ∑(i=1 to n) [n(n+1)/2 - (i-1)i/2]</span>
+                        </div>
+                        <div class="solution-part">
+                            <strong>d)</strong> <span class="solution-text">After simplification: Θ(n³)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 13: Summary -->
+            <div class="slide" data-slide="13">
+                <div class="slide-content">
+                    <h1>Summary & Key Takeaways</h1>
+                    <div class="summary-grid">
+                        <div class="takeaway-card">
+                            <h3>Master Theorem</h3>
+                            <p>Essential for solving divide-and-conquer recurrences</p>
+                        </div>
+                        <div class="takeaway-card">
+                            <h3>Asymptotic Analysis</h3>
+                            <p>Focus on dominant terms for tight bounds</p>
+                        </div>
+                        <div class="takeaway-card">
+                            <h3>Decision Trees</h3>
+                            <p>Provide lower bounds for comparison-based algorithms</p>
+                        </div>
+                        <div class="takeaway-card">
+                            <h3>Loop Analysis</h3>
+                            <p>Use summation formulas to evaluate nested structures</p>
+                        </div>
+                    </div>
+                    <div class="completion-message">
+                        <p>Problem Set Complete!</p>
+                        <p class="course-info">Press Home to restart or continue practicing</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
